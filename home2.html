@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <link rel="stylesheet" href="/styles/reset.css">
-   <link rel="stylesheet" href="/styles/font-lexend.css">
+  <link rel="stylesheet" href="/styles/font-lexend.css">
   <link rel="stylesheet" href="/styles/color-scheme-green.css">
+  <link rel="stylesheet" href="/styles/custom-components.css">
+
   <title>home2</title>
 
 <style>
@@ -42,11 +44,12 @@ main {
   /* min-height: 75vh; */
   max-width: 420px;
   margin: 0 auto;
+
   padding-inline: 1rem;
   padding-top: 6rem; 
 }
 section {
-  margin-block: 1rem;
+  margin-bottom: 8rem;
 }
 p {
   margin-bottom: 0.75rem;
@@ -58,7 +61,7 @@ footer {
 }
 img {
   border: 1px solid gray;
-  padding: 0.5rem;
+  /* padding: 0.5rem; */
   margin-block: 1rem;
 }
 .primary-logo {
@@ -87,42 +90,80 @@ img {
 
 details {
   margin-bottom: 1rem;
-
-  /* overflow: hidden; */
   /* display: block; */
   /* block-size: 5rem; */
-  /* transition: all 0.9s ease-in-out; */
+
+  /* transition method 1 - does not work in reverse */
+  /* ---------------------------------------------- */
+  transition: all 3s ease;
+  max-height: 300px;
+  overflow: hidden;
+  /* ---------------------------------------------- */
 
   /* transition-property: block-size, content-visibility; */
   /* transition-duration: 1s; */
   /* transition-behavior: allow-discrete; */
 
   &[open] {
-    background-color: papayawhip;
+    /* background-color: papayawhip; */
+    
     /* block-size: auto; */
     /* block-size: calc-size(auto); */
     /* display: block; */
 
-    .icon-open {
-      display: none;
-    }
-    .icon-close {
-      display: block;
+    /* transition method 1 - does not work in reverse */
+    /* ---------------------------------------------- */
+    max-height: 3000px;
+    overflow: hidden;
+    /* ---------------------------------------------- */
+
+    summary {
+      /* transition for opening details */  
+      background-color: cornflowerblue;
+
+      &::after {
+        /* content: "⩞−"; */
+        content: "×";
+      }      
     }
   }
-
-  
-
+ 
   summary {
     cursor: pointer;
     user-select: none;
-    background-color: lightblue;
-    color: black;
-    padding: 0.5em;
-    border: 1px solid black;
-    border-radius: 15px 15px 0 0;
 
-    font-size: 2rem;
+    color: black;
+    padding-block: 0.15em;
+    padding-inline: 0.75em;
+    border: 1px solid black;
+    font-size: 1.5rem;
+
+    /* transition for opening details */
+    background-color: lightblue;
+    transition: all .5s ease;
+
+    &::after {
+      /* content: "⩣+"; */
+      content: "≡";
+      float: right;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::marker {
+      content: none;
+    }
+
+    /*
+      <i class="icon-open">&#9654;</i>
+      <i class="icon-close">&#9660;</i>
+      <i class="icon-open">&#x2795;</i>
+      <i class="icon-close">&#x2796;</i>
+      <i class="icon-open">&#x2b07;</i>
+      <i class="icon-close">&#x2b06;</i>
+
+    requires the above html *
 
     .icon-open {
       float: right;
@@ -138,31 +179,37 @@ details {
       padding-top: 0.25em;
       line-height: 1;
     }
-
+    */
   }
+
   article {
+    /* margin-top: -1rem; */
+    /* height: 10px; */
+    /* interpolate-size: allow-keywords; */
+    /* transition: height 2s ease; */
+
     background-color: lightblue;
     color: black;
-    padding: 0.5em;
-    border: 1px solid black;
-
-    &:last-child {
-      border-radius: 0 0 15px 15px;
-    }
+    padding: 0.75em;
+    /* border: 1px solid black; */
   }
 }
 
+/*
     summary::-webkit-details-marker {
       content: ""; 
       color: darkmagenta;
       font-size: 0rem;
+      display: none;
     }
 
     summary::marker {
-      /* content: "\1f30f" "\0020" "\26bd" "\0020" "\26bd" "\0020"; */
-      content: "";
+      content: "\1f30f" "\0020" "\26bd" "\0020" "\26bd" "\0020";
       font-size: 2rem;
+      content: ">> ";
+      content: none;
     }
+*/
 
 
 button {
@@ -194,8 +241,8 @@ button {
     margin-inline: auto;
   }
 }
+
 .no-overflow-box {
-  
   border: 16px solid black;
   padding: 1rem;
   background-color: aquamarine;
@@ -227,6 +274,7 @@ button {
   }
 }
 
+
 @media (width > 720px) {
   main {max-width: 600px; }
 }
@@ -249,7 +297,7 @@ button {
 </header>  
 <main>
 <section id="h-home">
-  <h1>Version 2</h1>
+  <h1>Version 3</h1>
   <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae iusto earum soluta itaque nobis possimus illo corrupti doloribus voluptas dolor rem exercitationem voluptatem voluptatibus dolorum asperiores harum laudantium, adipisci maiores?</p>
 </section>
 
@@ -261,72 +309,107 @@ button {
   <h3>From Wikipedia, the free encyclopedia</h3>
   <img src="/images/thailand/1167-Bangkok-Wat-Arun-top.jpg" alt="Wat Arun View from the top">
 
-  <p>Thailand, officially the Kingdom of Thailand and historically known as Siam (the official name until 1939), is a country in Southeast Asia on the Indochinese Peninsula. With a population of almost 66 million, it spans 513,115 square kilometres (198,115 sq mi).</p>
-  <p>Thailand is bordered to the northwest by Myanmar, to the northeast and east by Laos, to the southeast by Cambodia, to the south by the Gulf of Thailand and Malaysia, and to the southwest by the Andaman Sea; it also shares maritime borders with Vietnam to the southeast and Indonesia and India to the southwest. Bangkok is the state capital and largest city.</p>
+  <div class="cc-columns-v1" data-columns-max="2" >
+    <h2 class="columns-head">🇹🇭 Information</h2>
 
-  <h2>Cities of Thailand</h2>
+    <h3 class="columns-sub-head">Location</h3>
+    <p class="columns-content">Thailand, officially the Kingdom of Thailand and historically known as Siam (the official name until 1939), is a country in Southeast Asia on the Indochinese Peninsula. Bangkok is the state capital and largest city.</p>
 
-  <details>
-    <summary>Bangkok
-      <!-- <i class="icon-open">&#9654;</i> -->
-      <!-- <i class="icon-close">&#9660;</i> -->
-      <!-- <i class="icon-open">&#x2795;</i> -->
-      <!-- <i class="icon-close">&#x2796;</i> -->
-      <i class="icon-open">&#x2b07;</i>
-      <i class="icon-close">&#x2b06;</i>
-    </summary>
-    <article>
-      <img src="/images/thailand/1075-Bangkok-Chao-Phraya-River.jpg" alt="Bangkok">
-      <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ex, facere sequi! Magni tempore quia, sit veniam delectus laudantium, dolor pariatur corrupti quibusdam unde molestiae ipsum.</p>
-    </article>
-  </details>
+    <h3 class="columns-sub-head">Population and Size</h3>
+    <p class="columns-content">With a population of almost 66 million, it spans 513,115 square kilometres (198,115 sq mi).</p>
 
-  <details>
-    <summary>Chiang Mai
-      <i class="icon-open">&#x2b07;</i>
-      <i class="icon-close">&#x2b06;</i>
-    </summary>
+    <h3 class="columns-sub-head">Region</h3>
+    <p class="columns-content">Thailand is bordered to the northwest by Myanmar, to the northeast and east by Laos, to the southeast by Cambodia, to the south by the Gulf of Thailand and Malaysia, and to the southwest by the Andaman Sea; it also shares maritime borders with Vietnam to the southeast and Indonesia and India to the southwest.</p>
+  </div>
+
+
+  <div class="cc-div-details">
+    <h2>Major Cities</h2>
+
+    <details name="details-thailand">
+      <summary>Bangkok</summary>
+      <article>
+        <img src="/images/thailand/1075-Bangkok-Chao-Phraya-River.jpg" alt="Bangkok">
+
+        <p>Bangkok, officially known in Thai as Krung Thep Maha Nakhon and colloquially as Krung Thep, is the capital and most populous city of Thailand. The city occupies 1,568.7 square kilometres (605.7 sq mi) in the Chao Phraya River delta in central Thailand and has an estimated population of 9.0 million as of 2021, 13% of the country's population. Over 17.4 million people (25%) lived within the surrounding Bangkok Metropolitan Region at the 2021 estimate, making Bangkok an extreme primate city, dwarfing Thailand's other urban centres in both size and importance to the national economy.</p>
+      </article>
+    </details>
+
+  <details name="details-thailand">
+    <summary>Chiang Mai</summary>
     <article>
       <img src="/images/thailand/1190-Chiang-Mai-East-Gate.jpg" alt="Chiang Mai">
-      <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ex, facere sequi! Magni tempore quia, sit veniam delectus laudantium, dolor pariatur corrupti quibusdam unde molestiae ipsum.</p>
+
+      <p>Chiang Mai is the largest city in northern Thailand, the capital of Chiang Mai province and the second largest city in Thailand. It is 700 km (435 mi) north of Bangkok in a mountainous region called the Thai highlands and has a population of 1.2 million people as of 2022, which is more than 66 percent of the total population of Chiang Mai province (1.8 million).</p>
+
+      <p>Chiang Mai (meaning "new city" in Thai) was founded in 1296 as the new capital of Lan Na, succeeding the former capital, Chiang Rai. The city's location on the Ping River (a major tributary of the Chao Phraya River) and its proximity to major trading routes contributed to its historic importance.</p>
+      
     </article>
   </details>
 
-  <details>
-    <summary>Phuket
-      <i class="icon-open">&#x2b07;</i>
-      <i class="icon-close">&#x2b06;</i>
-    </summary>
+  <details name="details-thailand">
+    <summary>Phuket</summary>
     <article>
       <img src="/images/thailand/900-Phuket-Thai-Hua-School.jpg" alt="Phuket">
-      <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ex, facere sequi! Magni tempore quia, sit veniam delectus laudantium, dolor pariatur corrupti quibusdam unde molestiae ipsum.</p>
-    </article>
+
+      <p>Phuket (Thai: เทศบาลนครภูเก็ต or ภูเก็ต) is a city in the southeast of Phuket Island, Thailand, and the capital of Phuket province. As of 2020 the city had a population of 79,308. It covers the subdistricts (tambons) Talat Yai (Thai: ตลาดใหญ่) and Talat Nuea (Thai: ตลาดเหนือ) of Mueang Phuket district. Phuket is 862 km (535.6 mi) south of Bangkok.</p>
+
+    <article>
   </details>
+
+  </div>
+
+</section>
+
+
+
+
+
+<section>
 
   <div class="no-overflow-box">
     <p>No overflowing on the Chao-Phaya-River.</p>
   </div>
 
   <div class="full-width-banner">
-  <article>
-    <h2>Paradise</h2>
-    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ex, facere sequi! Magni tempore quia, sit veniam delectus laudantium, dolor pariatur corrupti quibusdam unde molestiae ipsum.</p>
-  </article>
-</div>
-
-
+    <article>
+      <h2>Paradise</h2>
+      <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ex, facere sequi! Magni tempore quia, sit veniam delectus laudantium, dolor pariatur corrupti quibusdam unde molestiae ipsum.</p>
+    </article>
+  </div>
 
 </section>
+
+
+
+
+
+
+
+
+
 
 <section id="h-japan">
   <h2>Japan</h2>
   <h3>From Wikipedia, the free encyclopedia</h3>
   <img src="/images/japan/960-Tokyo-Station-Marunouchi.jpg" alt="Tokyo Station">
 
-  <p>Japan is an island country in East Asia. Located in the Pacific Ocean off the northeast coast of the Asian mainland, is bordered on the west by the Sea of Japan and extends from the Sea of Okhotsk in the north to the East China Sea in the south.</p>
-  <p>The Japanese archipelago consists of four major islands—Hokkaido, Honshu, Shikoku, and Kyushu—and thousands of smaller islands, covering 377,975 square kilometres (145,937 sq mi).</p>
-  <p>Japan has a population of nearly 124 million as of 2024, and is the eleventh-most populous country. Its capital and largest city is Tokyo; the Greater Tokyo Area is the largest metropolitan area in the world, with more than 38 million inhabitants as of 2016. Japan is divided into 47 administrative prefectures and eight traditional regions.</p>
-  <p>About three-quarters of the country's terrain is mountainous and heavily forested, concentrating its agriculture and highly urbanized population along its eastern coastal plains. The country sits on the Pacific Ring of Fire, making its islands prone to destructive earthquakes and tsunamis.</p>
+  <div class="cc-columns-v1" data-columns-max="3" >
+    <h2 class="columns-head">🇯🇵 Information</h2>
+
+    <h3 class="columns-sub-head">Location</h3>
+    <p class="columns-content">Japan is an island country in East Asia. Located in the Pacific Ocean off the northeast coast of the Asian mainland, is bordered on the west by the Sea of Japan and extends from the Sea of Okhotsk in the north to the East China Sea in the south.</p>
+
+    <h3 class="columns-sub-head">Size</h3>
+    <p class="columns-content">The Japanese archipelago consists of four major islands—Hokkaido, Honshu, Shikoku, and Kyushu—and thousands of smaller islands, covering 377,975 square kilometres (145,937 sq mi).</p>
+
+    <h3 class="columns-sub-head">Population</h3>
+    <p  class="columns-content">Japan has a population of nearly 124 million as of 2024, and is the eleventh-most populous country. Its capital and largest city is Tokyo; the Greater Tokyo Area is the largest metropolitan area in the world, with more than 38 million inhabitants as of 2016. Japan is divided into 47 administrative prefectures and eight traditional regions.</p>
+
+    <h3 class="columns-sub-head">Terrain</h3>
+    <p class="columns-content">About three-quarters of the country's terrain is mountainous and heavily forested, concentrating its agriculture and highly urbanized population along its eastern coastal plains. The country sits on the Pacific Ring of Fire, making its islands prone to destructive earthquakes and tsunamis.</p>
+  </div>
+
 </section>
 
 <section id="h-contact">

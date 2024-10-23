@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Home G1</title>
+  <link rel="stylesheet" href="/styles/reset.css">
+  <link rel="stylesheet" href="/styles/font-noto.css">
+
+<style>
+
+html {
+  scroll-padding: 4rem;
+}
+body {
+  background-color: #fdfdfd;
+
+  max-width: 120ch;
+  margin-inline: auto;
+}
+
+header {
+  border-radius: 12px;
+  background-color: #c9c9c9;
+  height: 5rem;
+  text-align: center;
+}
+nav {
+  border-radius: 12px;
+  height: 3rem;
+  background-color: #d1d1d1;
+  text-align: center;
+
+  position: sticky;
+  top: 0;
+
+  a {
+    text-decoration: none;
+  }
+}
+aside {
+  border-radius: 12px;
+  /* outline: 1px solid red; */
+  background-color: #e0e0e0;
+  padding: 1em 1em 0 1em;
+
+  .aside-content {
+    /* outline: 1px solid orange; */
+    position: sticky;
+    top: 4rem;
+  }
+
+}
+main {
+  border-radius: 12px;
+  background-color: #ececec;
+  padding: 1em;
+}
+footer {
+  border-radius: 12px;
+  height: 3rem;
+  background-color: #bfbfbf;
+  padding-block: 0.75em;
+  text-align: center;
+}
+
+.grid-v1 {
+
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: auto 1fr 1fr 1fr 1fr auto;
+  grid-template-areas: 
+      ". header header header header ."
+      ".  nav    nav    nav    nav   ."
+      ".  main   main   main  aside  ."
+      ". footer footer footer footer .";
+
+  .header {
+    grid-area: header;
+  }
+  .nav {
+    grid-area: nav;
+  }
+  .aside {
+    grid-area: aside;
+    /* align-self: self-start; */
+  }
+  .main {
+    grid-area: main;
+  }
+  .footer {
+    grid-area: footer;
+  }
+
+}
+
+@media (width < 800px) {
+  .grid-v1 {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: 
+      ". header ."
+      ".  nav   ."    
+      ".  main  ."
+      ".  aside ."
+      ". footer .";    
+  }
+  aside {
+    .aside-content {
+      position: static;
+    }
+  }
+}
+
+
+</style>  
+
+</head>
+<body class="grid-v1">
+
+<header class="header" id="page-start">
+  <h1>Tanaka Travel</h1>
+</header>
+
+<nav class="nav">
+  <a href="#page-start">Top</a>
+  <a href="#section-intro">Hero</a>
+  <a href="#section-1">Section 1</a>
+  <a href="#section-2">Section 2</a>
+  <a href="#section-3">Section 3</a>
+  <a href="#section-4">Section 4</a>
+  <a href="#section-5">Section 5</a>
+  <a href="#section-6">Section 6</a>
+  <a href="#section-7">Section 7</a>
+  <a href="#section-8">Section 8</a>
+  <a href="#page-end">Bottom</a>
+</nav>  
+
+<aside class="aside">
+
+  <div class="aside-content">
+    <h2>Aside</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Non ex, et, perferendis facere delectus ipsum, eos atque unde tenetur qui tempora ut cumque distinctio aliquam.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Non ex, et, perferendis facere delectus ipsum, eos atque unde tenetur qui tempora ut cumque distinctio aliquam.</p>
+  </div>
+
+</aside>
+
+<main class="main">
+
+  <section id="section-intro">
+    <h2>Grid Layout</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+  
+  <section id="section-1">
+    <h2>Section 1</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+
+  <section id="section-2">
+    <h2>Section 2</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+
+  <section id="section-3">
+    <h2>Section 3</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+
+  <section id="section-4">
+    <h2>Section 4</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+
+  <section id="section-5">
+    <h2>Section 5</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+
+  <section id="section-6">
+    <h2>Section 6</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+
+  <section id="section-7">
+    <h2>Section 7</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+
+  <section id="section-8">
+    <h2>Section 8</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
+  </section>
+</main>
+
+
+<footer class="footer" id="page-end">
+  <p>&copy;Tanaka Productions</p>
+</footer>
+
+</body>
+</html>

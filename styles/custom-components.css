@@ -1,0 +1,59 @@
+/* --------------------------------------------------- */
+/*              Custom Components                      */
+/* --------------------------------------------------- */
+
+.cc-columns-v1 {
+  --head-bg: #ccc;
+  --sub-head-bg: #ddd;
+  --columns-max: 1;
+
+  column-count: var(--columns-max);
+  column-width: 20ch;
+  column-gap: 5em;
+  column-rule: 1px dotted #ddd;
+  /* column-fill: balance; */
+
+  margin-block: 5em;
+
+  .columns-head {
+    column-span: all;
+    
+    background-color: var(--head-bg);
+    text-align: start;
+    margin-bottom: 0.75em;
+    padding-left: 0.25em;
+    padding-block: 0.25em;
+  
+    /* &::before {
+      content: "ℹ︎";
+    } */
+
+  }
+  .columns-sub-head {
+    background-color: var(--sub-head-bg);
+    text-align: start;
+    margin-bottom: 0.5em;
+    padding-left: 0.25em;
+  }
+  .columns-content {
+    margin-bottom: 1.5em;
+  }
+  
+  &[data-columns-max="2"] {
+    --columns-max: 2;
+  }
+  &[data-columns-max="3"] {
+    --columns-max: 3;
+  }
+}
+
+
+.cc-div-details {
+  margin-block: 5em;
+
+  /* background-color: #ccc; */
+  /* border: 1px solid #555; */
+}
+
+
+/* --------------------------------------------------- */
