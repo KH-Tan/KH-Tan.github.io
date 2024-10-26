@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Nav</title>
+
+<style>
+
+:root {
+  --clr-header-bg: rgb(0 225 200 / 1)
+}
+
+*, *::before, *::after {
+  box-sizing: border-box ;
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-size: 16px;
+  font-family: sans-serif;
+  font-weight: 400;
+
+  scroll-padding: 8rem;
+  scroll-behavior: smooth;
+}
+body {
+  background: #555;
+
+  font-size: 1.2rem;
+  line-height: 1.5;
+
+  footer {
+    background: #ccc;
+    height: 5vh;
+  }
+
+}
+
+.page-content {
+  height: 150vh;
+
+  background-color: #999;
+  color: antiquewhite;
+
+  padding-top: 8rem;
+}
+
+
+header {
+  user-select: none;
+  background: var(--clr-header-bg);
+  text-align: center;
+
+  position: fixed;
+  width: 100%;
+  /* top: 0; */
+  z-index: 999;
+
+
+
+  .page-logo {
+    font-size: 3.5rem;
+    padding-block: 0.25em;
+    color: #333;
+  }
+
+
+  .nav-toggle-label {
+    position: absolute;
+    top: 0; left: 0;
+    margin-left: 1em;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+
+    font-size: 2rem;
+  }
+  #nav-toggle {
+    display: none;
+  }
+  #nav-toggle:checked ~ nav {
+    /* display: block; */
+    scale: 1 1;
+
+    a {
+      opacity: 1;
+      transition: opacity .25s ease-in-out .25s;
+    }
+  }
+
+  nav {
+    /* display: none; */
+    scale: 1 0;
+    transform-origin: top;
+    transition: scale .35s ease-in-out .15s;
+
+    background: var(--clr-header-bg);
+    width: 100%;
+    position: absolute;
+    /* top: 100%; */
+    left: 0;
+    text-align: left;
+
+    ul {
+      list-style: none;
+
+      li {
+        margin-bottom: 1em;
+        margin-left: 1em;
+      }
+    }
+
+    a {
+      opacity: 0;
+      transition: opacity .15s ease-in-out;
+
+      text-decoration: none;
+      color: #222;
+      font-size: 1.25rem;
+
+      &:hover {
+        color: darkred;
+      }
+    }
+
+  }
+
+}
+
+@media (min-width: 800px) {
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto minmax(600px, 3fr)  1fr;
+
+    .nav-toggle-label {
+      display: none;
+    }
+    .page-logo {
+      grid-column: 2;
+    }
+    nav {
+      all: unset;
+      grid-column: 3;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+
+      ul {
+        display: flex;
+        /* justify-content: flex-end; */
+
+        li {
+          margin-left: 3em;
+          margin-bottom: 0;
+        }
+       
+      } 
+      a {
+        opacity: 1;
+        position: relative;
+
+        &::before {
+          content: "";
+          display: block;
+          height: 5px;
+          background: black;
+
+          position: absolute;
+          top: -0.5em;
+          left: 0; right: 0;
+
+          scale: 0 1;
+          transform-origin: center;
+          transition: scale ease-in-out .25s;
+        }
+
+        &:hover::before {
+            scale: 1 1;
+        }
+      }
+    }
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+<header>
+  <h1 class="page-logo">Logo</h1>
+
+  <input type="checkbox" id="nav-toggle">
+  <label for="nav-toggle" class="nav-toggle-label"><span>&#9776;</span></label>
+
+  <nav>
+    <ul>
+      <li><a href="#page-home">HOME</a></li>
+      <li><a href="#page-about">ABOUT</a></li>
+      <li><a href="#page-vidoes">VIDEOS</a></li>
+      <li><a href="#page-contact">CONTACT</a></li>
+    </ul>
+  </nav>
+  
+</header>  
+<main class="page-content">
+  <h2>Welcome!</h2>
+
+  <section id="page-home">
+    <h2>Home</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit in hic optio expedita nulla impedit iste ipsa velit aut provident cumque corrupti adipisci, vel similique vitae quisquam harum laborum rem earum. Totam incidunt nulla blanditiis magni quam ducimus, obcaecati delectus adipisci odio quibusdam nesciunt sit possimus ipsa fuga unde doloribus earum quis necessitatibus voluptatibus consequuntur? Quas ipsum possimus fugiat ratione at necessitatibus, nemo, corrupti iusto exercitationem ex magnam tempora debitis nam, quibusdam repellat ipsam recusandae!</p>
+  </section>
+
+  <section id="page-about">
+    <h2>About</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit in hic optio expedita nulla impedit iste ipsa velit aut provident cumque corrupti adipisci, vel similique vitae quisquam harum laborum rem earum. Totam incidunt nulla blanditiis magni quam ducimus, obcaecati delectus adipisci odio quibusdam nesciunt sit possimus ipsa fuga unde doloribus earum quis necessitatibus voluptatibus consequuntur? Quas ipsum possimus fugiat ratione at necessitatibus, nemo, corrupti iusto exercitationem ex magnam tempora debitis nam, quibusdam repellat ipsam recusandae!</p>
+  </section>
+
+  <section id="page-videos">
+    <h2>Videos</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit in hic optio expedita nulla impedit iste ipsa velit aut provident cumque corrupti adipisci, vel similique vitae quisquam harum laborum rem earum. Totam incidunt nulla blanditiis magni quam ducimus, obcaecati delectus adipisci odio quibusdam nesciunt sit possimus ipsa fuga unde doloribus earum quis necessitatibus voluptatibus consequuntur? Quas ipsum possimus fugiat ratione at necessitatibus, nemo, corrupti iusto exercitationem ex magnam tempora debitis nam, quibusdam repellat ipsam recusandae!</p>
+  </section>
+
+  <section id="page-contact">
+    <h2>Contact</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Suscipit in hic optio expedita nulla impedit iste ipsa velit aut provident cumque corrupti adipisci, vel similique vitae quisquam harum laborum rem earum. Totam incidunt nulla blanditiis magni quam ducimus, obcaecati delectus adipisci odio quibusdam nesciunt sit possimus ipsa fuga unde doloribus earum quis necessitatibus voluptatibus consequuntur? Quas ipsum possimus fugiat ratione at necessitatibus, nemo, corrupti iusto exercitationem ex magnam tempora debitis nam, quibusdam repellat ipsam recusandae!</p>
+  </section>
+
+</main>
+<footer>
+  <p>&copy; Tanaka Productions</p>
+</footer>
+</body>
+</html>

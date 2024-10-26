@@ -11,33 +11,48 @@
 <style>
 
 html {
-  scroll-padding: 4rem;
+  scroll-padding: 9rem;
 }
 body {
   background-color: #fdfdfd;
 
-  max-width: 120ch;
+  max-width: 110ch;
   margin-inline: auto;
 }
 
 header {
   border-radius: 12px;
   background-color: #c9c9c9;
-  height: 5rem;
-  text-align: center;
-}
-nav {
-  border-radius: 12px;
-  height: 3rem;
-  background-color: #d1d1d1;
+  height: 7rem;
   text-align: center;
 
   position: sticky;
   top: 0;
-
   a {
+    /* outline: 1px solid orange; */
     text-decoration: none;
+    padding-top: 0.0rem;
+    padding-inline: 0.25rem;
+    display: inline-block;
+
+    img {
+      /* outline: 1px solid red; */
+      width: 22px;
+      display: inline-block;
+      /* padding-top: 0; */
+      /* margin: 0; */
+      vertical-align: top;
+    }
+
   }
+
+}
+nav {
+  /* border-radius: 12px; */
+  /* height: 3rem; */
+  /* background-color: #d1d1d1; */
+  text-align: center;
+  /* padding-top: 0.0em; */
 }
 aside {
   border-radius: 12px;
@@ -48,7 +63,7 @@ aside {
   .aside-content {
     /* outline: 1px solid orange; */
     position: sticky;
-    top: 4rem;
+    top: 8rem;
   }
 
 }
@@ -117,40 +132,35 @@ footer {
 
 </head>
 <body>
-<div class="grid-v1">
+<div class="grid-v1" id="page-start">
 
-<header class="header" id="page-start">
-  <h1>Tanaka Travel</h1>
+<header class="header">
+  <h1>Tanaka Travel</h1>  
+  <nav class="nav">
+    <a href="#page-start"><img src="/assets/icons/nav_home_24.png"></a>
+    <!-- <a href="#section-intro">Intro | </a> -->
+    <a href="#section-1">Section1</a>
+    <a href="#section-2">Section2</a>
+    <a href="#section-3">Section3</a>
+    <a href="#section-4">Section4</a>
+    <!-- <a href="#section-5">Section5 | </a> -->
+    <!-- <a href="#section-6">Section6 | </a> -->
+    <a href="#page-end"><img src="/assets/icons/nav_bottom_24.png"></a>
+  </nav> 
 </header>
 
-<nav class="nav">
-  <a href="#page-start">Top</a>
-  <a href="#section-intro">Hero</a>
-  <a href="#section-1">Section 1</a>
-  <a href="#section-2">Section 2</a>
-  <a href="#section-3">Section 3</a>
-  <a href="#section-4">Section 4</a>
-  <a href="#section-5">Section 5</a>
-  <a href="#section-6">Section 6</a>
-  <a href="#section-7">Section 7</a>
-  <a href="#section-8">Section 8</a>
-  <a href="#page-end">Bottom</a>
-</nav>  
-
 <aside class="aside">
-
   <div class="aside-content">
     <h2>Aside</h2>
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Non ex, et, perferendis facere delectus ipsum, eos atque unde tenetur qui tempora ut cumque distinctio aliquam.</p>
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Non ex, et, perferendis facere delectus ipsum, eos atque unde tenetur qui tempora ut cumque distinctio aliquam.</p>
   </div>
-
 </aside>
 
 <main class="main">
 
   <section id="section-intro">
-    <h2>Grid Layout</h2>
+    <h2>Intro - Grid Layout</h2>
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
   </section>
   
@@ -188,17 +198,6 @@ footer {
     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
   </section>
 
-  <section id="section-7">
-    <h2>Section 7</h2>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
-  </section>
-
-  <section id="section-8">
-    <h2>Section 8</h2>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
-    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sed, debitis ipsam. Illo quis at libero consequatur pariatur modi recusandae? Ducimus ipsam omnis vitae adipisci sint.</p>
-  </section>
 </main>
 
 
