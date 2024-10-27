@@ -241,10 +241,10 @@ header {
 
   <nav>
     <ul>
-      <li><a href="#page-home">HOME</a></li>
-      <li><a href="#page-about">ABOUT</a></li>
-      <li><a href="#page-videos">VIDEOS</a></li>
-      <li><a href="#page-contact">CONTACT</a></li>
+      <li><a href="#page-home" onclick="uncheckToggle()">HOME</a></li>
+      <li><a href="#page-about" onclick="uncheckToggle()">ABOUT</a></li>
+      <li><a href="#page-videos" onclick="uncheckToggle()">VIDEOS</a></li>
+      <li><a href="#page-contact" onclick="uncheckToggle()">CONTACT</a></li>
     </ul>
   </nav>
   
@@ -278,5 +278,16 @@ header {
 <footer>
   <p>&copy; Tanaka Productions</p>
 </footer>
+<script>
+
+const navToggle = document.getElementById('nav-toggle')
+
+function uncheckToggle() {
+  if (navToggle.checked === true) {
+    navToggle.checked = false
+  }
+}
+
+</script>
 </body>
 </html>
