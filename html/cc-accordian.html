@@ -57,10 +57,16 @@ img {
 
     /* limited support */
     &::details-content {
+    
       block-size: 0;
-      transition: block-size 1s, content-visibilty 1s;
-      transition-behavior: allow-discrete;
-    }
+
+      transition:
+        block-size 1s,
+        content-visibility 1s;
+      
+        transition-behavior: allow-discrete;
+    
+      }
     &[open]::details-content {
       block-size: auto;
     }
