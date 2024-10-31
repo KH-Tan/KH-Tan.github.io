@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+
+
+
+<style>
+:root {
+  /* limited support */
+  interpolate-size: allow-keywords;
+
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0; padding: 0;
+}
+html {
+  font-size: 16px;
+  font-family: sans-serif;
+  color-scheme: dark light;
+}
+body {
+  width: min(1024px, 100% - 2rem);
+  margin-inline: auto;
+}
+img {
+  max-width: 100%;
+}
+
+.cc-details-v1-div {
+  --clr-details-div-bg: hsl(0, 0%, 75%);
+  --clr-details-bg: hsl(0, 0%, 50%);
+  --clr-details-border: hsl(0, 0%, 30%);
+  --clr-summary-bg: hsl(0, 0%, 85%);
+  --clr-content-bg: hsl(0, 0%, 95%);
+  --clr-text: hsl(0, 0%, 0%);
+  --clr-marker: hsl(0, 50%, 50%);
+  --fs-summary: 1.5rem;
+
+  background: var(--clr-details-div-bg);
+  border-radius: 0.5rem;
+  padding: 1rem;
+ 
+  color: var(--clr-text);
+
+  details {
+    background: var(--clr-details-bg);
+    border: 1px solid var(--clr-details-border);
+
+    margin-block: 1rem;
+    overflow: hidden;
+
+    /* limited support */
+    &::details-content {
+      block-size: 0;
+      transition: block-size 1s, content-visibilty 1s;
+      transition-behavior: allow-discrete;
+    }
+    &[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+
+  summary {
+    background: var(--clr-summary-bg);
+    border-bottom: 1px solid var(--clr-details-border);
+
+    user-select: none;
+    padding: 1rem;
+    font-size: var(--fs-summary);
+
+    margin-inline-start: 1rem;
+    /* list-style-position: outside; */
+    /* list-style-type: square; */
+
+    &::marker {
+      font-size: var(--fs-summary);
+      color: var(--clr-marker);
+    }
+  
+  }
+  article {
+    background: var(--clr-content-bg);
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}
+
+
+
+</style>
+
+
+</head>
+<body>
+  
+
+
+
+
+  <h2>Major Cities</h2>
+
+  <div class="cc-details-v1-div">
+
+
+    <details name="details-thailand">
+      <summary>Bangkok</summary>
+      <article>
+        <img src="/images/thailand/1075-Bangkok-Chao-Phraya-River.jpg" alt="Bangkok">
+
+        <p>Bangkok, officially known in Thai as Krung Thep Maha Nakhon and colloquially as Krung Thep, is the capital and most populous city of Thailand. The city occupies 1,568.7 square kilometres (605.7 sq mi) in the Chao Phraya River delta in central Thailand and has an estimated population of 9.0 million as of 2021, 13% of the country's population. Over 17.4 million people (25%) lived within the surrounding Bangkok Metropolitan Region at the 2021 estimate, making Bangkok an extreme primate city, dwarfing Thailand's other urban centres in both size and importance to the national economy.</p>
+      </article>
+    </details>
+
+  <details name="details-thailand">
+    <summary>Chiang Mai</summary>
+    <article>
+      <img src="/images/thailand/1190-Chiang-Mai-East-Gate.jpg" alt="Chiang Mai">
+
+      <p>Chiang Mai is the largest city in northern Thailand, the capital of Chiang Mai province and the second largest city in Thailand. It is 700 km (435 mi) north of Bangkok in a mountainous region called the Thai highlands and has a population of 1.2 million people as of 2022, which is more than 66 percent of the total population of Chiang Mai province (1.8 million).</p>
+
+      <p>Chiang Mai (meaning "new city" in Thai) was founded in 1296 as the new capital of Lan Na, succeeding the former capital, Chiang Rai. The city's location on the Ping River (a major tributary of the Chao Phraya River) and its proximity to major trading routes contributed to its historic importance.</p>
+      
+    </article>
+  </details>
+
+  <details name="details-thailand">
+    <summary>Phuket</summary>
+    <article>
+      <img src="/images/thailand/900-Phuket-Thai-Hua-School.jpg" alt="Phuket">
+
+      <p>Phuket (Thai: เทศบาลนครภูเก็ต or ภูเก็ต) is a city in the southeast of Phuket Island, Thailand, and the capital of Phuket province. As of 2020 the city had a population of 79,308. It covers the subdistricts (tambons) Talat Yai (Thai: ตลาดใหญ่) and Talat Nuea (Thai: ตลาดเหนือ) of Mueang Phuket district. Phuket is 862 km (535.6 mi) south of Bangkok.</p>
+
+    <article>
+  </details>
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

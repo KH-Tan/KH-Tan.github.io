@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Document</title>
+  <link rel="stylesheet" href="/styles/cc-hamburger.css">
+
+  <!-- <script defer src="/scripts/cc-hamburger.js"></script> -->
+  <script type="module" src="/scripts/cc-hamburger.js"></script>
+<style>
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+:root {
+  --clr-bg-00: #fafafa;
+  --clr-bg-10: #f1f1f1;
+  --clr-bg-20: #ebebeb;
+  --height-header: 4rem;
+}
+html {
+  font-size: 16px;
+  font-family: sans-serif;
+  scroll-padding: var(--height-header);
+  scroll-behavior: smooth;
+  line-height: 1.5;
+}
+
+body {
+  background-color: var(--clr-bg-00);
+
+  header {
+    user-select: none;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: var(--height-header);
+
+    background-color: #222;
+    /* line-height: 1.5; */
+
+    /* display: flex; */
+    /* justify-content: space-between; */
+  }
+
+  main {
+    margin-top: var(--height-header);
+    background-color: var(--clr-bg-00);
+
+    width: min(100ch, 100% - 2ch);
+    margin-inline: auto;
+
+  }
+
+  footer {
+    width: 100%;
+    /* min-height: 2rem; */
+    background-color: #555;
+    padding-block: 1.5em ;
+
+    color: #eaeaea;
+    text-align: center;
+
+    p {
+      font-size: 1.15rem;
+      margin-top: 0.25em;
+      margin-bottom: 0;
+    }
+  }
+
+
+
+}
+
+
+p {
+  margin-block: 1em;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+.page-logo {
+  color: white;
+  font-size: 2rem;
+  font-style: italic;
+  
+  img {
+    max-width: 3rem;
+    vertical-align: top;
+  }
+}
+
+.wrapper {
+  width: 1000px;
+  margin-inline: auto;
+}
+.wrapper-sub {
+  width: min(100ch, 100% - 2ch);
+  /* width: 96%; */
+  margin-inline: auto;
+}
+.navbar {
+  width: 100%;
+  min-height: 4rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 1600px) {
+  .wrapper {
+    width: 100%;
+  }
+  
+}
+
+
+
+</style>
+
+
+</head>
+<body id="page-start">
+
+<header>
+
+  <div class="wrapper">
+    <div class="wrapper-sub">
+
+      <div class="navbar">
+        
+        <div class="page-logo">
+          <img src="/assets/icons/t-icon-zen-180x180.png" alt="logo">
+          Travel
+        </div>
+
+        <div id="cc-menu" class="cc-menu">
+          <a href="#page-start">About</a>
+          <a href="#section-1">Section1</a>
+          <a href="#section-3">Section3</a>
+          <a href="#section-5">Section5</a>
+          <a href="#page-end">Contact</a>
+        </div>
+
+        <div id="cc-hamburger" class="cc-hamburger-v2">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+
+
+</header>  
+
+<main>
+<h1>HELLO WORLD!</h1>
+
+<section id="section-1">
+  <h2>Section 1</h2>
+  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Error vitae non hic nobis maiores? Quos dolore, corporis voluptas consequuntur voluptatibus deserunt natus perspiciatis esse ex omnis. Quasi repellendus ducimus numquam natus dolor accusantium harum soluta, amet quaerat dolorem blanditiis totam iste voluptatum consequatur officiis minus error nostrum molestias maxime nesciunt nobis laborum ullam explicabo eligendi? Deserunt voluptatum autem delectus nostrum omnis vero enim ratione illo voluptas ipsum odit blanditiis eius id corporis repudiandae suscipit, earum veritatis possimus qui.</p>
+</section>
+
+<section>
+  <h2>Section 2</h2>
+  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Error vitae non hic nobis maiores? Quos dolore, corporis voluptas consequuntur voluptatibus deserunt natus perspiciatis esse ex omnis. Quasi repellendus ducimus numquam natus dolor accusantium harum soluta, amet quaerat dolorem blanditiis totam iste voluptatum consequatur officiis minus error nostrum molestias maxime nesciunt nobis laborum ullam explicabo eligendi? Deserunt voluptatum autem delectus nostrum omnis vero enim ratione illo voluptas ipsum odit blanditiis eius id corporis repudiandae suscipit, earum veritatis possimus qui.</p>
+  <p>Aliquam facilis fugiat cumque hic ab, rerum, provident similique quasi consectetur sapiente magnam dolores ipsam quo sequi enim velit corrupti perferendis dolorem! Odit sit perspiciatis hic provident beatae quaerat molestias, necessitatibus nobis, iure aut, iste quibusdam excepturi. Cumque earum dolorem doloribus, similique est culpa labore quis illo error? Dignissimos atque ab expedita aliquam. Facere architecto, esse voluptates voluptatem dolorum incidunt veritatis voluptatum, repellat quos et, asperiores odit culpa alias ullam facilis quisquam.</p>
+</section>
+
+<section id="section-3">
+  <h2>Section 3</h2>
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas, recusandae porro? Quia commodi eos, unde, quos impedit fugit, sit aspernatur deleniti minima voluptatum accusamus pariatur!</p>
+  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Reprehenderit officiis exercitationem, neque aut ipsum, facilis at cumque est mollitia dignissimos labore vel accusantium beatae odit harum nisi voluptates? Quia velit, sunt, maxime voluptatem illum rerum aperiam et veniam sit labore vitae doloribus! Saepe soluta reiciendis, nulla dolorum a deleniti recusandae.</p>
+  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Error vitae non hic nobis maiores? Quos dolore, corporis voluptas consequuntur voluptatibus deserunt natus perspiciatis esse ex omnis. Quasi repellendus ducimus numquam natus dolor accusantium harum soluta, amet quaerat dolorem blanditiis totam iste voluptatum consequatur officiis minus error nostrum molestias maxime nesciunt nobis laborum ullam explicabo eligendi? Deserunt voluptatum autem delectus nostrum omnis vero enim ratione illo voluptas ipsum odit blanditiis eius id corporis repudiandae suscipit, earum veritatis possimus qui. Aliquam facilis fugiat cumque hic ab, rerum, provident similique quasi consectetur sapiente magnam dolores ipsam quo sequi enim velit corrupti perferendis dolorem! Odit sit perspiciatis hic provident beatae quaerat molestias, necessitatibus nobis, iure aut, iste quibusdam excepturi. Cumque earum dolorem doloribus, similique est culpa labore quis illo error? Dignissimos atque ab expedita aliquam. Facere architecto, esse voluptates voluptatem dolorum incidunt veritatis voluptatum, repellat quos et, asperiores odit culpa alias ullam facilis quisquam.</p>
+</section>
+
+<section>
+  <h2>Section 4</h2>
+  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Error vitae non hic nobis maiores? Quos dolore, corporis voluptas consequuntur voluptatibus deserunt natus perspiciatis esse ex omnis. Quasi repellendus ducimus numquam natus dolor accusantium harum soluta, amet quaerat dolorem blanditiis totam iste voluptatum consequatur officiis minus error nostrum molestias maxime nesciunt nobis laborum ullam explicabo eligendi? Deserunt voluptatum autem delectus nostrum omnis vero enim ratione illo voluptas ipsum odit blanditiis eius id corporis repudiandae suscipit, earum veritatis possimus qui. Aliquam facilis fugiat cumque hic ab, rerum, provident similique quasi consectetur sapiente magnam dolores ipsam quo sequi enim velit corrupti perferendis dolorem! Odit sit perspiciatis hic provident beatae quaerat molestias, necessitatibus nobis, iure aut, iste quibusdam excepturi. Cumque earum dolorem doloribus, similique est culpa labore quis illo error? Dignissimos atque ab expedita aliquam. Facere architecto, esse voluptates voluptatem dolorum incidunt veritatis voluptatum, repellat quos et, asperiores odit culpa alias ullam facilis quisquam.</p>
+</section>
+
+<section id="section-5">
+  <h2>Section 5</h2>
+  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Error vitae non hic nobis maiores? Quos dolore, corporis voluptas consequuntur voluptatibus deserunt natus perspiciatis esse ex omnis. Quasi repellendus ducimus numquam natus dolor accusantium harum soluta, amet quaerat dolorem blanditiis totam iste voluptatum consequatur officiis minus error nostrum molestias maxime nesciunt nobis laborum ullam explicabo eligendi? Deserunt voluptatum autem delectus nostrum omnis vero enim ratione illo voluptas ipsum odit blanditiis eius id corporis repudiandae suscipit, earum veritatis possimus qui. Aliquam facilis fugiat cumque hic ab, rerum, provident similique quasi consectetur sapiente magnam dolores ipsam quo sequi enim velit corrupti perferendis dolorem! Odit sit perspiciatis hic provident beatae quaerat molestias, necessitatibus nobis, iure aut, iste quibusdam excepturi. Cumque earum dolorem doloribus, similique est culpa labore quis illo error? Dignissimos atque ab expedita aliquam. Facere architecto, esse voluptates voluptatem dolorum incidunt veritatis voluptatum, repellat quos et, asperiores odit culpa alias ullam facilis quisquam.</p>
+  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Error vitae non hic nobis maiores? Quos dolore, corporis voluptas consequuntur voluptatibus deserunt natus perspiciatis esse ex omnis. Quasi repellendus ducimus numquam natus dolor accusantium harum soluta, amet quaerat dolorem blanditiis totam iste voluptatum consequatur officiis minus error nostrum molestias maxime nesciunt nobis laborum ullam explicabo eligendi? Deserunt voluptatum autem delectus nostrum omnis vero enim ratione illo voluptas ipsum odit blanditiis eius id corporis repudiandae suscipit, earum veritatis possimus qui. Aliquam facilis fugiat cumque hic ab, rerum, provident similique quasi consectetur sapiente magnam dolores ipsam quo sequi enim velit corrupti perferendis dolorem! Odit sit perspiciatis hic provident beatae quaerat molestias, necessitatibus nobis, iure aut, iste quibusdam excepturi. Cumque earum dolorem doloribus, similique est culpa labore quis illo error? Dignissimos atque ab expedita aliquam. Facere architecto, esse voluptates voluptatem dolorum incidunt veritatis voluptatum, repellat quos et, asperiores odit culpa alias ullam facilis quisquam.</p>
+  <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Error vitae non hic nobis maiores? Quos dolore, corporis voluptas consequuntur voluptatibus deserunt natus perspiciatis esse ex omnis. Quasi repellendus ducimus numquam natus dolor accusantium harum soluta, amet quaerat dolorem blanditiis totam iste voluptatum consequatur officiis minus error nostrum molestias maxime nesciunt nobis laborum ullam explicabo eligendi? Deserunt voluptatum autem delectus nostrum omnis vero enim ratione illo voluptas ipsum odit blanditiis eius id corporis repudiandae suscipit, earum veritatis possimus qui. Aliquam facilis fugiat cumque hic ab, rerum, provident similique quasi consectetur sapiente magnam dolores ipsam quo sequi enim velit corrupti perferendis dolorem! Odit sit perspiciatis hic provident beatae quaerat molestias, necessitatibus nobis, iure aut, iste quibusdam excepturi. Cumque earum dolorem doloribus, similique est culpa labore quis illo error? Dignissimos atque ab expedita aliquam. Facere architecto, esse voluptates voluptatem dolorum incidunt veritatis voluptatum, repellat quos et, asperiores odit culpa alias ullam facilis quisquam.</p>
+</section>
+
+
+</main>
+
+<footer id="page-end">
+  <p>&copy; Tanaka Productions</p>
+  <p>123 Travel Lane, Tokyo</p>
+  <p>555 Adventure Drive, Bangkok</p>
+</footer>
+
+</body>
+</html>
