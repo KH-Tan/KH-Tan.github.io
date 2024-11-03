@@ -1,0 +1,104 @@
+
+
+/* @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"); */
+/* @import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"); */
+
+/* @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" '); */
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css');
+
+
+/* 
+:root {
+  --clr-button-bg: #00ccaa;
+  --clr-button-bg2: #00ffaa;
+  --clr-button-fg: #555;
+  --clr-button-fg2: #111;
+  --clr-button-br: #bbb;
+} */
+
+
+.cc-btn {
+  --clr-button-txt: #222;
+  --clr-button-bg: #ccc;
+  --clr-button-bg-hover: #aaa; 
+  --fs-button: 2rem;
+
+  cursor: pointer; outline: none; border: none;
+  text-decoration: none;
+  
+  border-radius: 1.25vmax;
+
+  font-size: var(--fs-button);
+  /* font-size: calc( var(--fs-button) - 0.5rem ); */
+  /* font-weight: 400; */
+  padding: 0.25em 1em;
+
+  background-color: var(--clr-button-bg);
+  color: var(--clr-button-txt);
+
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+
+
+
+
+
+
+
+  &:hover,
+  &:active {
+    background-color: var(--clr-button-bg-hover);
+  }
+
+}
+/* button shape   default is rectangle with rounded borders */
+.cc-btn.btn-pill {
+  border-radius: 100vmax;
+}
+.cc-btn.btn-round {
+  padding: 0;
+  width: calc(var(--fs-button) + 0.5em);
+  height: calc(var(--fs-button) + 0.5em);
+  border-radius: 100vmax;
+}
+.cc-btn.btn-square {
+  padding: 0;
+  width: calc(var(--fs-button) + 0.5em);
+  height: calc(var(--fs-button) + 0.5em);
+  border-radius: 1.25vmax;
+}
+.cc-btn.btn-rect {
+  border-radius: 0;
+}
+
+/* button color      default is gray */
+.btn-delete {
+  --clr-button-txt: #222;
+  --clr-button-bg: indianred;
+  --clr-button-bg-hover: tomato;
+}
+.btn-ok {
+  --clr-button-txt: #222;
+  --clr-button-bg: limegreen;
+  --clr-button-bg-hover: lime;
+}
+.btn-cancel {
+  --clr-button-txt: #222;
+  --clr-button-bg: deepskyblue;
+  --clr-button-bg-hover: cyan;
+}
+
+/* button sizes  s/m/l/xl   m is default       */
+.btn-s {
+  --fs-button: 1rem;
+}
+.btn-m {
+  --fs-button: 2rem;
+}
+.btn-l {
+  --fs-button: 3rem;
+}
+.btn-xl {
+  --fs-button: 4rem;
+}
+

@@ -8,13 +8,14 @@
   <link rel="stylesheet" href="/styles/font-lexend.css">
   <link rel="stylesheet" href="/styles/color-scheme-green.css">
   <link rel="stylesheet" href="/styles/custom-components.css">
+  <link rel="stylesheet" href="/styles/cc-buttons.css">
 
   <title>home2</title>
 
 <style>
 
 html {
-  scroll-padding-top: 7rem;
+  scroll-padding-top: 6rem;
 
   overflow-x: hidden;
   /* overscroll-behavior: contain; */
@@ -38,6 +39,8 @@ header {
 
   padding-top: 0.5rem;
   text-align: center;
+
+  -webkit-user-select: none;
   user-select: none;
 }
 main {
@@ -46,11 +49,73 @@ main {
   margin: 0 auto;
 
   padding-inline: 1rem;
-  padding-top: 6rem; 
+  padding-top: 5rem;
+
+
+  section {
+    max-width: 420px;
+    margin: 0 auto;
+    margin-bottom: 8rem;
+  }
+
+  .section-hero {
+    min-width: 100vw;
+    margin-left: 50%;
+    translate: -50%;
+
+    background-color: lightgray;
+    background-image:
+            url("/images/thailand/unsplash-rachteo-rivermarket.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-blend-mode: multiply;
+
+    /* max-height: 100dvh; */
+    height: calc(100dvh - 5rem) ;
+    /* padding-block-start: 5vh; */
+
+    h1 {
+      font-size: 8vmax;
+      color: darkorange;
+
+      text-align: start;
+      padding-left: 2rem;
+      padding-top: 2rem;
+    }
+    p {
+      font-size: 4vmax;
+      color: wheat;
+
+      text-align: start;
+      padding-left: 2rem;
+    }
+
+    a {
+      text-align: start;
+      padding-left: 2rem;
+      padding-top: 2rem;
+
+    }
+  }
+
+
+  .section-large {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .section-medium {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .section-small {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
 }
-section {
-  margin-bottom: 8rem;
-}
+
+
 p {
   margin-bottom: 0.75rem;
 }
@@ -68,9 +133,8 @@ img {
   font-size: 2.15rem;
   font-family: cursive;
 }
-.h-nav {
+.primary-nav {
   font-size: 1.15rem;
-}
 
   a {
     text-decoration: none;
@@ -86,7 +150,10 @@ img {
       /* text-decoration-color: orange; */
       text-decoration-line: underline overline;
     }    
-  }
+  }  
+}
+
+
 
 details {
   margin-bottom: 1rem;
@@ -221,6 +288,8 @@ button {
   border: none;
 }
 
+
+
 .full-width-banner {
   background-color: aquamarine;
 
@@ -286,25 +355,37 @@ button {
 
 </head>
 <body>
+
 <header>
   <div class="primary-logo">Tanaka Travel</div>
-  <nav class="h-nav">
-    <a href="#h-home">Home</a>
-    <a href="#h-thailand">Thailand</a>
-    <a href="#h-japan">Japan</a>
-    <a href="#h-contact">Contact</a>
+  <nav class="primary-nav">
+    <a href="#section-hero">Home</a>
+    <a href="#section-thailand">Thailand</a>
+    <a href="#section-japan">Japan</a>
+    <a href="#section-contact">Contact</a>
   </nav>
 </header>  
+
 <main>
-<section id="h-home">
-  <h1>Version 3</h1>
-  <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae iusto earum soluta itaque nobis possimus illo corrupti doloribus voluptas dolor rem exercitationem voluptatem voluptatibus dolorum asperiores harum laudantium, adipisci maiores?</p>
+
+<section id="section-hero" class="section-hero">
+
+  <h1>Sawasdee</h1>
+
+  <p>Floating market in Thailand</p>
+
+  <button class="cc-btn btn-cancel btn-l" type="button">
+    <a href="#section-japan">Let's Go</a>
+  </button>  
+
+  <!-- <img src="/images/thailand/unsplash-rachteo-rivermarket.jpg" alt=""> -->
+  <!-- <img src="/images/thailand/unsplash-khanhdo-streetscene.jpg" alt=""> -->
+  <!-- <img src="/images/thailand/unsplash-ceceliachang-market.jpg" alt=""> -->
+
 </section>
 
-<button type="button">Click Me!</button>
 
-
-<section id="h-thailand">
+<section id="section-thailand" class="section-medium">
   <h2>Thailand</h2>
   <h3>From Wikipedia, the free encyclopedia</h3>
   <img src="/images/thailand/1167-Bangkok-Wat-Arun-top.jpg" alt="Wat Arun View from the top">
@@ -362,9 +443,6 @@ button {
 </section>
 
 
-
-
-
 <section>
 
   <div class="no-overflow-box">
@@ -382,14 +460,7 @@ button {
 
 
 
-
-
-
-
-
-
-
-<section id="h-japan">
+<section id="section-japan" class="section-large">
   <h2>Japan</h2>
   <h3>From Wikipedia, the free encyclopedia</h3>
   <img src="/images/japan/960-Tokyo-Station-Marunouchi.jpg" alt="Tokyo Station">
@@ -412,7 +483,7 @@ button {
 
 </section>
 
-<section id="h-contact">
+<section id="section-contact" class="section-small">
   <h2>Contact</h2>
   <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Molestiae iusto earum soluta itaque nobis possimus illo corrupti doloribus voluptas dolor rem exercitationem voluptatem voluptatibus dolorum asperiores harum laudantium, adipisci maiores?</p>
 </section>
