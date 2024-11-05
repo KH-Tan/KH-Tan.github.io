@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark-Light</title>
+
+
+<style>
+
+:root {
+  --clr-bg-dark: #222222;
+  --clr-bg-dark-shade: #555555;
+  --clr-bg-light: #eeeeee;
+  --clr-bg-light-shade: #cccccc;
+
+  --clr-fg-dark: #dddddd;
+  --clr-fg-light: #333333;
+
+  --clr-brand-1: #ff7777;
+  --clr-brand-2: #66ffaa;
+  --clr-brand-3: #66eeff;
+
+  /* Method 3 - (new in 2024) automatic OS setting */
+  /* determine custom color */
+  color-scheme: dark light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  font-size: 16px;
+
+  /* Method 1 - automatic OS setting */
+  /* this line alone enables  */
+  /* system dark/light settings to determine */
+  /* color in absence of custom settings */
+
+  /* can be in :root {} */
+
+  /* color-scheme: dark light; */
+
+}
+body {
+  font-family: sans-serif;
+
+}
+
+header {
+  min-height: 10rem;
+
+  /* color: var(--clr-brand-2); */
+  background-color: var(--clr-bg-dark);
+
+  font-size: 5rem;
+}
+main {
+  min-height: 100vh;
+}
+footer {
+  min-height: 5rem;
+
+  background-color: var(--clr-bg-dark);
+  color: var(--clr-brand-3);
+}
+
+.hword1 { color: var(--clr-brand-1)}
+.hword2 { color: var(--clr-fg-dark)}
+.hword3 { color: var(--clr-brand-2)}
+.hword4 { color: var(--clr-brand-3)}
+
+
+#section2 {
+
+}
+
+.color-theme {
+  background-color: light-dark(
+      var(--clr-bg-light),
+      var(--clr-bg-dark) );
+  color: light-dark(
+      var(--clr-fg-light),
+      var(--clr-fg-dark) );
+}
+.color-inverse {
+  background-color: light-dark(
+      var(--clr-bg-dark),
+      var(--clr-bg-light) );
+  color: light-dark(
+      var(--clr-fg-dark),
+      var(--clr-fg-light) );
+}
+.color-shade {
+  background-color: light-dark(
+      var(--clr-bg-dark-shade),
+      var(--clr-bg-light-shade) );
+  color: light-dark(
+      var(--clr-fg-dark),
+      var(--clr-fg-light) );
+}
+
+.card {
+  /* border: 1px solid rebeccapurple; */
+  border-radius: 1vmax;
+  padding: 1em;
+  margin: 1em;
+
+  width: min(80ch, 100% - 2ch )  ;
+  margin-inline: auto;
+}
+
+/* Method 2 - media query */
+/* system dark/light settings to determine */
+/* custom color */
+/*
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--clr-bg-dark);
+    color: var(--clr-fg-dark);
+  }
+}
+@media (prefers-color-scheme: light) {
+  body {
+    background-color: var(--clr-bg-light);
+    color: var(--clr-fg-light);
+  }
+}
+  */
+
+</style>
+
+
+</head>
+<body class="color-theme">
+
+<header>
+  <span class="hword1">Travel</span>
+  <span class="hword2">with</span>
+  <span class="hword3">Tanaka</span>
+  <span class="hword4">Adventures</span>
+</header>
+
+<main>
+
+  <article>
+  <h1>Header1</h1>
+  <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quaerat error asperiores est architecto voluptate tempore nobis saepe! Sed mollitia vel ex quibusdam obcaecati architecto nam.</p>
+  </article>
+
+  <section id="section1" class="card  color-shade">
+  <h2>Section1</h2>
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis eum omnis dicta esse recusandae totam aperiam. Veritatis doloremque tempora corrupti magnam. Ea accusamus perferendis nulla molestias expedita tempore ducimus aliquid enim debitis nisi voluptates asperiores eius aut minima sunt, reiciendis nobis excepturi at quia natus deleniti omnis! Ullam, aspernatur quam.</p>
+  </section>
+
+  <section id="section2" class="card  color-inverse">
+  <h2>Section2</h2>
+  <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Atque provident laborum tempora ipsa earum deleniti nam cumque. Molestiae, laudantium fugit tempore mollitia autem doloribus aliquid libero, qui et ut aut fuga? Neque quibusdam nemo eos facilis aut alias dolores impedit vel ut numquam nihil perspiciatis vero voluptas inventore ipsa dolore, sint commodi deleniti. Ab adipisci ipsum, cupiditate dolore dolores laudantium soluta sint consequatur maiores ipsa laborum enim saepe aspernatur, fugiat suscipit. Placeat, tenetur. Incidunt, eligendi?</p>
+  </section>
+
+  <section id="section3">
+  <h2>Section3</h2>
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ad perspiciatis ea nemo et minima officiis quas iste aperiam soluta delectus libero tempora reprehenderit, tenetur iusto! Soluta quaerat veritatis ea culpa. Fuga dolorem ab reiciendis ut, aliquam molestiae sunt id quibusdam maxime soluta excepturi at nostrum facilis. Laudantium possimus eligendi voluptates veniam nihil cumque fuga nam culpa provident, dolores eum, illum in exercitationem iure ipsam temporibus, aliquam ad quos a veritatis. Neque beatae blanditiis ratione hic corporis soluta cumque facilis asperiores suscipit veritatis, autem minima commodi assumenda placeat vitae voluptate necessitatibus distinctio non optio repudiandae. Dicta illum sed eius assumenda deserunt.</p>
+  </section>
+
+</main>
+
+<footer>
+  <h3>Footer</h3>
+  <p>&copy; 2024 Tanaka Productions</p>
+</footer>
+
+</body>
+</html>

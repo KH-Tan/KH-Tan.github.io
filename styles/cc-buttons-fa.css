@@ -25,6 +25,7 @@
   --fs-button: 2rem;
 
   cursor: pointer; outline: none; border: none;
+  overflow: hidden;
   text-decoration: none;
   
   border-radius: 1.25vmax;
