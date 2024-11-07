@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll</title>
+
+
+<style>
+
+:root {
+  --clr-dark-mode-bg: #333;
+  --clr-dark-mode-text: #eee;
+  --clr-light-mode-bg: #eee;
+  --clr-light-mode-text: #222;
+
+  --clr-brand: turquoise;
+  --clr-brand-dark-mode: mediumturquoise;
+
+
+  --clr-red: lightsalmon;
+  --clr-green: darkseagreen;
+  --clr-blue: skyblue;
+  --clr-red-dark-mode: indianred;
+  --clr-green-dark-mode: seagreen;
+  --clr-blue-dark-mode: steelblue;
+
+
+  /* --clr-page-bg: #bbb; */
+  --clr-page-a: #222;
+  --text-deco: none;
+
+  --height-header: 6rem;
+  --height-footer: 3rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  color-scheme: dark light;
+  font-size: 16px;
+
+  /* scroll-behavior: smooth; */
+  /* scroll-padding-top: calc(var(--height-header) + 1rem); */
+  scroll-padding: calc(var(--height-header) + 1rem);
+  
+}
+/* ?????????? */
+section:target {
+  /* scale: 1.05;  */
+  /* scroll-margin: calc(var(--height-header) + 1rem); */
+
+  /* animation: scale 1.5s; */
+  animation: targetoutline 1.5s;
+
+  > h2 {
+    animation: targetfontsize 1.5s;
+  }
+
+}
+
+
+@keyframes targetoutline {
+  to {
+    outline: 3px solid red;
+    outline-offset: 20px;
+
+    background-color: aquamarine;
+  }
+}
+@keyframes targetfontsize {
+  from {
+    font-size: 2rem;
+  }  
+  to {
+    font-size: 3rem;
+  }
+}
+
+
+.callout {
+  background-color: aliceblue;
+  color: gray;
+  padding: 24px;
+
+  position: relative;
+  &:after {
+    position: absolute;
+
+    box-sizing: content-box;
+    content: "";
+    display: block;
+    line-height: 0;
+
+    width: 0; height: 0;
+
+    border-width: 32px;
+    border-style: solid;
+    border-top-color: skyblue;
+    border-right-color: skyblue;
+    border-bottom-color: transparent;
+    border-left-color:transparent;
+    opacity: 0.5;
+
+    top: 0; right: 0;
+  }
+
+}
+
+
+
+body {
+  font-family: sans-serif;
+
+  /* background-color: var(--clr-page-bg); */
+
+  header {
+    font-family: fantasy;
+    height: var(--height-header);
+
+    position: fixed;
+    top: 0;
+    background-color: var(--clr-brand);
+    width: 100%;
+    z-index: 999;
+
+    text-align: center;
+  }
+  main {
+    font-family: inherit;
+
+  width: min( 120ch, 100% - 2ch );
+  margin-inline: auto;
+
+  }
+  footer {
+    font-family: fantasy;
+    height: var(--height-footer);
+    text-align: center;
+  }
+
+}
+a {
+  color: var(--clr-page-a);
+  text-decoration: var(--text-deco);
+}
+img {
+  width: 100%;
+  vertical-align: middle;
+}
+
+.page-logo {
+  font-family: cursive;
+  font-size: 2rem;
+  font-weight: 900;
+  color: darkred;
+}
+.page-nav {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: darkred;
+
+  a {
+    color: darkgreen;
+    padding-inline: .2em;
+  }
+
+}
+
+.page-article {
+  background-color: var(--clr-page-bg);
+  /* min-height: 50vh; */
+
+  margin-block-start: 12ch;
+  border-radius: 100vmax;
+}
+
+.page-section {
+  background-color: var(--clr-page-bg);
+  min-height: 25vh;
+
+  padding: 1ch;
+  margin-block: 2ch;
+  margin-top: 4ch;
+
+  border-radius: 1vmax;
+}
+#page-section-a {
+  background-color: var(--clr-red);
+}
+#page-section-b {
+  /* background-color: var(--clr-green); */
+}
+#page-section-c {
+  background-color: var(--clr-blue);
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-color-scheme: dark) {
+
+  :root {
+    --clr-red: var(--clr-red-dark-mode);
+    --clr-green: var(--clr-green-dark-mode);
+    --clr-blue: var(--clr-blue-dark-mode);
+
+    --clr-brand: var(--clr-brand-dark-mode);
+  }
+
+  body {
+    background-color: var(--clr-dark-mode-bg);
+    color: var(--clr-dark-mode-text);
+  }
+
+}
+@media (prefers-color-scheme: light) {
+
+  body {
+    background-color: var(--clr-light-mode-bg);
+    color: var(--clr-light-mode-text);
+  }
+}
+
+
+</style>
+
+
+
+</head>
+<body>
+<header id="page-header" class="page-header">
+
+  <div id="page-logo" class="page-logo">Page Logo</div>
+
+  <nav class="page-nav">
+  <a href="#page-article">Header</a>
+  <a href="#page-section-a">SectionA</a>
+  <a href="#page-section-b">SectionB</a>
+  <a href="#page-section-c">SectionC</a>
+  <a href="#page-footer">About</a>
+  </nav>
+
+</header>
+<main>
+
+  <article id="page-article" class="page-article">
+    <img src="/images/thailand/1080-Bangkok-Wat-Arun-river.jpg"> 
+  </article>
+
+    <h1>
+      Main Heading
+    </h1>
+  <section id="page-section-a" class="page-section">
+    <h2>Section A</h2>
+    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Iusto quibusdam repellat dolores veritatis blanditiis ipsam sed illo dicta et, ipsa nihil ex eos facere amet a cum nesciunt, eaque commodi molestias architecto obcaecati, incidunt hic? Adipisci dolorum minus impedit. Enim, ipsam iure? Iure ut voluptate saepe autem dignissimos veritatis. Quas.</p>
+  </section>
+
+  <section id="page-section-b" class="callout">
+    <h2>Section B</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod omnis nihil distinctio, ea tempora vero iusto consequuntur repudiandae fugiat suscipit? Modi iste odio porro dolor, exercitationem doloribus debitis corporis libero officia, nesciunt provident. Enim tempore expedita corrupti tempora ea iusto at dolore dolorum ipsam perferendis? Ipsam quam nulla corrupti possimus veniam, non, esse culpa repellat mollitia voluptatum consectetur, laudantium distinctio maxime aspernatur. At deserunt iure excepturi id, ipsam harum accusantium earum recusandae voluptate iusto consequatur.</p>
+  </section>
+
+  <section id="page-section-c" class="page-section">
+    <h2>Section C</h2>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias, eveniet dolorum ea commodi dicta omnis quasi, officia tempore voluptates necessitatibus quod molestiae vero quo optio nobis minima perspiciatis quas soluta laborum quia. Voluptatem veniam repudiandae ullam. Ab ipsam dolore iusto earum harum! Voluptatem eos saepe facere quibusdam quidem architecto cumque sapiente dolor quae enim debitis, commodi ad tempora quis quas. Illo libero itaque labore corporis repellat, aliquam nobis distinctio assumenda expedita tempora quae magnam tempore incidunt obcaecati minus blanditiis accusantium consequatur fugit nam laboriosam, qui id delectus quasi enim! Minima beatae voluptates ex a velit praesentium aperiam ad quaerat labore.</p>
+  </section>
+
+
+</main>
+<footer id="page-footer" class="page-footer">
+  <h2>&copy; 2024 Tanaka Productions</h2>
+  <p>Fukuoka, Japan</p>
+  <p>Bangkok, Thailand</p>
+</footer>
+</body>
+</html>
