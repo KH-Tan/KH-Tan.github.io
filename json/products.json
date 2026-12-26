@@ -1,0 +1,44 @@
+    {
+        "info": "Menu for 2026",
+        "products": [
+            {
+                "name": "Matcha",
+                "price": 12.99,
+                "in_stock": true,
+                "variants": {
+                    "small": 10.99,
+                    "medium": 12.99,
+                    "large": 15.99
+                },
+                "ingredients": [
+                    "Coffee", "Sugar", "Matcha"
+                ]
+            },
+            {
+                "name": "Coffee",
+                "price": 9.99,
+                "in_stock": true,
+                "variants": {
+                    "small": 7.99,
+                    "medium": 9.99,
+                    "large": 12.99
+                },
+                "ingredients": [
+                    "Coffee", "Sugar", "Cream"
+                ]
+            },
+            {
+                "name": "Tea",
+                "price": 8.99,
+                "in_stock": true,
+                "variants": {
+                    "small": 6.99,
+                    "medium": 8.99,
+                    "large": 11.99
+                },
+                "ingredients": [
+                    "Tea", "Sugar"
+                ]
+            }
+        ]
+    }
